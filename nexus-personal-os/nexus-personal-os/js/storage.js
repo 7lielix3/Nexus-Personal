@@ -28,6 +28,7 @@
       ui: {
         activeModule: 'm1',
         sidebarCollapsed: false,
+        heroCollapsed: false,
         m1ActiveTab: 'focus'
       },
       m1: {

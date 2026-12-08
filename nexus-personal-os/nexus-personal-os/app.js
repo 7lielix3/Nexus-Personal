@@ -75,9 +75,12 @@
     state.ui.activeModule = targetKey;
     Nexus.Storage.save(true);
 
-    // Update desktop & mobile nav states
+    // Update desktop, mobile nav, and hero dock states
     document.querySelectorAll('.nav-item[data-module], .mobile-nav-item[data-module]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.module === targetKey);
+    });
+    document.querySelectorAll('.hero-dock-pill[data-jump-module]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.jumpModule === targetKey);
     });
 
     // Toggle module views
@@ -191,11 +194,37 @@
       });
     });
 
-    // Topbar mini-timer button
+    // Cosmic Hero dock & collapse
+    const heroEl = document.getElementById('cosmic-hero');
+    const heroToggle = document.getElementById('btn-toggle-hero');
+    if (heroEl && state.ui.heroCollapsed) {
+      heroEl.classList.add('is-collapsed');
+    }
+    if (heroToggle && heroEl) {
+      heroToggle.addEventListener('click', () => {
+        heroEl.classList.toggle('is-collapsed');
+        Nexus.Storage.getState().ui.heroCollapsed = heroEl.classList.contains('is-collapsed');
+        Nexus.Storage.save(true);
+      });
+    }
+    document.querySelectorAll('.hero-dock-pill[data-jump-module]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderActiveModule(btn.dataset.jumpModule);
+      });
+    });
+
+    // Topbar mini-timer button & jump-to-focus
+    const miniWrap = document.getElementById('mini-timer');
     const miniToggle = document.getElementById('mini-timer-toggle');
     if (miniToggle && Nexus.Modules.m1) {
-      miniToggle.addEventListener('click', () => {
+      miniToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
         Nexus.Modules.m1.togglePomodoro();
+      });
+    }
+    if (miniWrap) {
+      miniWrap.addEventListener('click', () => {
+        renderActiveModule('m1');
       });
     }
 
@@ -220,8 +249,11 @@
     // PWA Service Worker & Install Prompt
     setupPWA();
 
-    // Initial render
+    // Initial render & ensure topbar Pomodoro orbital ring is initialized
     renderActiveModule(state.ui.activeModule || 'm1');
+    if (Nexus.Modules.m1 && typeof Nexus.Modules.m1.syncPomodoroUI === 'function') {
+      Nexus.Modules.m1.syncPomodoroUI();
+    }
   }
 
   function setupPWA() {

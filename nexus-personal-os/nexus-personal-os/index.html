@@ -36,16 +36,19 @@
       <div class="sidebar-header">
         <div class="brand" title="Nexus Personal OS">
           <div class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"></circle>
-              <ellipse cx="16" cy="16" rx="13" ry="4.2" stroke="currentColor" stroke-width="1.5" transform="rotate(-22 16 16)"></ellipse>
-              <circle cx="16" cy="16" r="6" fill="#02040a" stroke="#bae6fd" stroke-width="1.6"></circle>
-              <circle cx="24.5" cy="7.5" r="1.2" fill="#e0f2fe"></circle>
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="12.5" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1"></circle>
+              <ellipse cx="16" cy="16" rx="13.5" ry="4.4" stroke="#FFB03A" stroke-width="1.6" transform="rotate(-22 16 16)"></ellipse>
+              <circle cx="16" cy="16" r="6" fill="#030308" stroke="#FF8C00" stroke-width="1.6"></circle>
+              <circle cx="25" cy="7.5" r="1.4" fill="#00E5FF"></circle>
             </svg>
           </div>
           <div class="brand-text">
             <span class="brand-name">Nexus OS</span>
-            <span class="brand-tag">Local · Offline</span>
+            <span class="brand-tag">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              LOCAL · OFFLINE
+            </span>
           </div>
         </div>
         <button class="icon-btn sidebar-toggle" id="btn-toggle-sidebar" type="button" aria-label="Colapsar barra lateral" title="Colapsar barra lateral">
@@ -58,39 +61,46 @@
       <nav class="sidebar-nav" aria-label="Módulos">
         <button class="nav-item active" data-module="m1" id="nav-m1" type="button">
           <span class="nav-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(35 12 12)" stroke-opacity="0.55"></ellipse>
             </svg>
           </span>
-          <span class="nav-label">Tablero Todo en Uno</span>
+          <span class="nav-text-wrap">
+            <span class="nav-label">Tablero Todo en Uno</span>
+            <span class="nav-sub">Módulo Orbital / Central</span>
+          </span>
           <span class="nav-badge">M1</span>
         </button>
 
         <button class="nav-item" data-module="m2" id="nav-m2" type="button">
           <span class="nav-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              <path d="M8 9h8"></path>
-              <path d="M8 13h5"></path>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8.5" stroke-dasharray="4 2.5"></circle>
+              <path d="M8.5 10.5h7"></path>
+              <path d="M8.5 14h4.5"></path>
+              <circle cx="18.5" cy="5.5" r="1.5" fill="currentColor"></circle>
             </svg>
           </span>
-          <span class="nav-label">Laboratorio de Inglés</span>
+          <span class="nav-text-wrap">
+            <span class="nav-label">Laboratorio de Inglés</span>
+            <span class="nav-sub">Portal de Aprendizaje</span>
+          </span>
           <span class="nav-badge">M2</span>
         </button>
 
         <button class="nav-item" data-module="m3" id="nav-m3" type="button">
           <span class="nav-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-              <path d="M2 2l7.586 7.586"></path>
-              <circle cx="11" cy="11" r="2"></circle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 14.8 9.2 22 12 14.8 14.8 12 22 9.2 14.8 2 12 9.2 9.2 12 2"></polygon>
+              <circle cx="12" cy="12" r="2.2"></circle>
             </svg>
           </span>
-          <span class="nav-label">Asistente de Dibujo</span>
+          <span class="nav-text-wrap">
+            <span class="nav-label">Asistente de Dibujo</span>
+            <span class="nav-sub">Nebulosa Creativa</span>
+          </span>
           <span class="nav-badge">M3</span>
         </button>
       </nav>
@@ -98,7 +108,7 @@
       <div class="sidebar-footer">
         <div class="storage-indicator" id="storage-indicator" title="Los datos se guardan automáticamente en este navegador">
           <span class="status-dot" aria-hidden="true"></span>
-          <span class="storage-text">Auto-guardado local</span>
+          <span class="storage-text">LOCAL · OFFLINE · SYNC</span>
         </div>
       </div>
     </aside>
@@ -112,13 +122,17 @@
         </div>
 
         <div class="topbar-right">
-          <!-- Mini Pomodoro Pill (visible when timer is active) -->
-          <div class="mini-timer hidden" id="mini-timer" role="status" aria-live="polite">
-            <span class="mini-timer-dot"></span>
+          <!-- Orbital Pomodoro Dynamic Pill -->
+          <div class="mini-timer" id="mini-timer" role="status" aria-live="polite" title="Temporizador Pomodoro Orbital">
+            <svg class="mini-orbit-svg" viewBox="0 0 28 28" aria-hidden="true">
+              <circle class="mini-orbit-track" cx="14" cy="14" r="10.5"></circle>
+              <circle class="mini-orbit-ring" id="mini-timer-ring" cx="14" cy="14" r="10.5" stroke-dasharray="65.97" stroke-dashoffset="0"></circle>
+              <circle class="mini-orbit-core" cx="14" cy="14" r="3.2"></circle>
+            </svg>
             <span class="mini-timer-label" id="mini-timer-mode">Estudio</span>
             <span class="mini-timer-time tabular-nums" id="mini-timer-display">25:00</span>
-            <button class="mini-timer-btn" id="mini-timer-toggle" type="button" title="Pausar / Reanudar">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            <button class="mini-timer-btn" id="mini-timer-toggle" type="button" title="Iniciar / Pausar Pomodoro" aria-label="Iniciar o pausar Pomodoro">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
             </button>
           </div>
 
@@ -152,6 +166,84 @@
       </header>
 
       <main class="main-content" id="main-content">
+        <!-- Cosmic Hero Widget (Black Hole Gravitational Illustration + Telemetry) -->
+        <section class="cosmic-hero" id="cosmic-hero" aria-label="Núcleo Cósmico">
+          <div class="cosmic-hero-content">
+            <div class="cosmic-hero-pills">
+              <span class="status-pill-live">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                LOCAL · OFFLINE
+              </span>
+              <span class="telemetry-chip">SINGULARIDAD ACTIVA · v3.0</span>
+            </div>
+            <h2 class="cosmic-hero-title">Nexus Personal OS</h2>
+            <p class="cosmic-hero-desc">
+              Tu estación orbital privada para enfoque académico, entrenamiento, inglés con IA y estudio visual.
+            </p>
+            <div class="cosmic-hero-actions">
+              <button class="hero-dock-pill active" data-jump-module="m1" type="button">M1 · Módulo Orbital</button>
+              <button class="hero-dock-pill" data-jump-module="m2" type="button">M2 · Portal de Inglés</button>
+              <button class="hero-dock-pill" data-jump-module="m3" type="button">M3 · Nebulosa Creativa</button>
+            </div>
+          </div>
+
+          <div class="cosmic-hero-visual" aria-hidden="true">
+            <svg class="hero-bh-svg" viewBox="0 0 320 200" fill="none">
+              <defs>
+                <radialGradient id="heroAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFB03A" stop-opacity="0.35"/>
+                  <stop offset="45%" stop-color="#5E2BFF" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#030308" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="heroDisk" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#5E2BFF" stop-opacity="0.1"/>
+                  <stop offset="22%" stop-color="#FF8C00" stop-opacity="0.9"/>
+                  <stop offset="50%" stop-color="#FFE7BA" stop-opacity="1"/>
+                  <stop offset="78%" stop-color="#FFB03A" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.15"/>
+                </linearGradient>
+                <linearGradient id="heroLensing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFB03A"/>
+                  <stop offset="50%" stop-color="#FF8C00"/>
+                  <stop offset="100%" stop-color="#8A2BE2"/>
+                </linearGradient>
+              </defs>
+              <!-- Orbital HUD geometry -->
+              <circle cx="160" cy="100" r="88" stroke="#00E5FF" stroke-opacity="0.16" stroke-width="0.9" stroke-dasharray="3 4"/>
+              <circle cx="160" cy="100" r="68" stroke="#8A2BE2" stroke-opacity="0.28" stroke-width="1"/>
+              <line x1="36" y1="100" x2="284" y2="100" stroke="#FFB03A" stroke-opacity="0.16" stroke-width="0.8"/>
+              <line x1="160" y1="10" x2="160" y2="190" stroke="#00E5FF" stroke-opacity="0.16" stroke-width="0.8"/>
+
+              <!-- Gravitational Aura -->
+              <circle cx="160" cy="100" r="86" fill="url(#heroAura)"/>
+
+              <!-- Warped Upper Gravitational Lensing Arc -->
+              <path d="M 104 98 C 106 50, 214 50, 216 98" stroke="url(#heroLensing)" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 113 98 C 115 62, 205 62, 207 98" stroke="#FFE4B5" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+
+              <!-- Warped Lower Lensing Arc -->
+              <path d="M 118 104 C 122 140, 198 140, 202 104" stroke="url(#heroLensing)" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+
+              <!-- Event Horizon Shadow -->
+              <circle cx="160" cy="100" r="35" fill="#020206" stroke="#FFB03A" stroke-width="1.6"/>
+              <circle cx="160" cy="100" r="37.5" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="0.8"/>
+
+              <!-- Tilted Accretion Disk -->
+              <g transform="rotate(-14 160 100)">
+                <ellipse cx="160" cy="104" rx="116" ry="18" stroke="url(#heroDisk)" stroke-width="5.5" opacity="0.92"/>
+                <ellipse cx="160" cy="104" rx="92" ry="12" stroke="#FFE7BA" stroke-width="1.8" opacity="0.75"/>
+              </g>
+
+              <!-- Orbiting Star Nodes -->
+              <circle cx="222" cy="40" r="2.5" fill="#00E5FF"/>
+              <circle cx="98" cy="158" r="2.2" fill="#FFB03A"/>
+            </svg>
+          </div>
+          <button class="hero-collapse-btn" id="btn-toggle-hero" type="button" title="Minimizar / Expandir panel cósmico" aria-label="Minimizar panel cósmico">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          </button>
+        </section>
+
         <section class="module-view active" id="view-m1" data-module="m1"></section>
         <section class="module-view" id="view-m2" data-module="m2"></section>
         <section class="module-view" id="view-m3" data-module="m3"></section>

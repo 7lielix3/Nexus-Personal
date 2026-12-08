@@ -113,20 +113,26 @@
       toggleBtn.textContent = runtime.pomoRunning ? 'Pausar' : 'Iniciar';
     }
 
-    // Topbar mini-timer pill
+    // Topbar Orbital Pomodoro Island (always visible)
     const miniWrap = document.getElementById('mini-timer');
     const miniMode = document.getElementById('mini-timer-mode');
     const miniTime = document.getElementById('mini-timer-display');
     const miniToggle = document.getElementById('mini-timer-toggle');
+    const miniRing = document.getElementById('mini-timer-ring');
 
     if (miniWrap && miniMode && miniTime && miniToggle) {
-      const showMini = runtime.pomoRunning || runtime.pomoRemainingSec < runtime.pomoTotalSec;
-      miniWrap.classList.toggle('hidden', !showMini);
+      miniWrap.classList.remove('hidden');
+      miniWrap.classList.toggle('is-running', runtime.pomoRunning);
+      miniWrap.classList.toggle('break-mode', runtime.pomoMode !== 'work');
       miniMode.textContent = getModeLabel(runtime.pomoMode);
       miniTime.textContent = timeStr;
+      if (miniRing) {
+        const miniCirc = 65.97;
+        miniRing.style.strokeDashoffset = String(miniCirc * (1 - ratio));
+      }
       miniToggle.innerHTML = runtime.pomoRunning
-        ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>'
-        : '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+        ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>'
+        : '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
     }
 
     // Document title feedback when running
