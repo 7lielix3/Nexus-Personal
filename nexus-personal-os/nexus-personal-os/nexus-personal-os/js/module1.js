@@ -97,6 +97,13 @@
       ringEl.style.strokeDashoffset = String(dashOffset);
       ringEl.classList.toggle('break-mode', runtime.pomoMode !== 'work');
     }
+    const ringWrap = document.querySelector('.pomo-ring-wrap');
+    if (ringWrap) ringWrap.classList.toggle('is-running', runtime.pomoRunning);
+    const orbitMarker = document.getElementById('pomo-orbit-marker');
+    if (orbitMarker) {
+      const deg = 360 * ratio;
+      orbitMarker.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+    }
     if (stateEl) {
       stateEl.textContent = runtime.pomoRunning
         ? `${getModeLabel(runtime.pomoMode)} en curso`
@@ -467,8 +474,22 @@
             <button class="pomo-mode-btn ${runtime.pomoMode === 'long' ? 'active' : ''}" data-pomo-mode="long" type="button">Largo</button>
           </div>
 
-          <div class="pomo-ring-wrap">
+          <div class="pomo-ring-wrap ${runtime.pomoRunning ? 'is-running' : ''}">
+            <div class="pomo-hud-outer" aria-hidden="true"></div>
+            <div class="pomo-hud-dashed" aria-hidden="true"></div>
             <svg class="pomo-svg" viewBox="0 0 210 210" aria-hidden="true">
+              <defs>
+                <linearGradient id="pomo-cosmic-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffb347"></stop>
+                  <stop offset="55%" stop-color="#ff8c00"></stop>
+                  <stop offset="100%" stop-color="#8a2be2"></stop>
+                </linearGradient>
+                <linearGradient id="pomo-break-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"></stop>
+                  <stop offset="100%" stop-color="#34d399"></stop>
+                </linearGradient>
+              </defs>
+              <circle class="pomo-hud-inner" cx="105" cy="105" r="78"></circle>
               <circle class="pomo-track" cx="105" cy="105" r="${RING_RADIUS}"></circle>
               <circle
                 class="pomo-progress ${runtime.pomoMode !== 'work' ? 'break-mode' : ''}"
@@ -477,6 +498,9 @@
                 stroke-dasharray="${RING_CIRCUMFERENCE}"
                 stroke-dashoffset="0"
               ></circle>
+              <g id="pomo-orbit-marker" style="transform-origin:105px 105px">
+                <circle cx="197" cy="105" r="4.2" fill="#ffe4b5" stroke="#8a2be2" stroke-width="1.5"></circle>
+              </g>
             </svg>
             <div class="pomo-center">
               <div class="pomo-time tabular-nums" id="pomo-time-display">${formatMMSS(runtime.pomoRemainingSec)}</div>

@@ -15,6 +15,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Cyber-Cosmic Interactive Background (Starfield + Black Hole + Orbital HUD) -->
+  <div class="cosmic-backdrop" aria-hidden="true">
+    <canvas id="cosmic-starfield"></canvas>
+    <div class="cosmic-blackhole-layer" id="cosmic-blackhole-layer">
+      <div class="bh-hud-ring bh-hud-outer"></div>
+      <div class="bh-hud-ring bh-hud-mid"></div>
+      <div class="bh-hud-crosshair"></div>
+      <div class="bh-lens-aura"></div>
+      <div class="bh-accretion-back"></div>
+      <div class="bh-photon-ring"></div>
+      <div class="bh-event-horizon"></div>
+      <div class="bh-accretion-front"></div>
+    </div>
+  </div>
+
   <div class="app-shell" id="app-shell">
     <!-- Sidebar Desktop -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
@@ -186,6 +201,7 @@
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts in dependency order (file:// compatible, zero external deps) -->
+  <script defer src="js/cosmic-bg.js"></script>
   <script defer src="js/storage.js"></script>
   <script defer src="js/audio.js"></script>
   <script defer src="js/module1.js"></script>
