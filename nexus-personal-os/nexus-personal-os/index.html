@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Nexus Personal OS — Sistema operativo personal local para estudio, entrenamiento, nutrición, inglés y dibujo.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nexus OS">
+  <title>Nexus Personal OS</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cyber-Cosmic Interactive Background (Starfield + Black Hole + Orbital HUD) -->
+  <div class="cosmic-backdrop" aria-hidden="true">
+    <canvas id="cosmic-starfield"></canvas>
+    <div class="cosmic-blackhole-layer" id="cosmic-blackhole-layer">
+      <div class="bh-hud-ring bh-hud-outer"></div>
+      <div class="bh-hud-ring bh-hud-mid"></div>
+      <div class="bh-hud-crosshair"></div>
+      <div class="bh-lens-aura"></div>
+      <div class="bh-accretion-back"></div>
+      <div class="bh-photon-ring"></div>
+      <div class="bh-event-horizon"></div>
+      <div class="bh-accretion-front"></div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-header">
+        <div class="brand" title="Nexus Personal OS">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"></circle>
+              <ellipse cx="16" cy="16" rx="13" ry="4.2" stroke="currentColor" stroke-width="1.5" transform="rotate(-22 16 16)"></ellipse>
+              <circle cx="16" cy="16" r="6" fill="#02040a" stroke="#bae6fd" stroke-width="1.6"></circle>
+              <circle cx="24.5" cy="7.5" r="1.2" fill="#e0f2fe"></circle>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Nexus OS</span>
+            <span class="brand-tag">Local · Offline</span>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-toggle" id="btn-toggle-sidebar" type="button" aria-label="Colapsar barra lateral" title="Colapsar barra lateral">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Módulos">
+        <button class="nav-item active" data-module="m1" id="nav-m1" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </span>
+          <span class="nav-label">Tablero Todo en Uno</span>
+          <span class="nav-badge">M1</span>
+        </button>
+
+        <button class="nav-item" data-module="m2" id="nav-m2" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M8 9h8"></path>
+              <path d="M8 13h5"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Laboratorio de Inglés</span>
+          <span class="nav-badge">M2</span>
+        </button>
+
+        <button class="nav-item" data-module="m3" id="nav-m3" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <circle cx="11" cy="11" r="2"></circle>
+            </svg>
+          </span>
+          <span class="nav-label">Asistente de Dibujo</span>
+          <span class="nav-badge">M3</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-indicator" id="storage-indicator" title="Los datos se guardan automáticamente en este navegador">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="storage-text">Auto-guardado local</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="topbar-title">Tablero Todo en Uno</h1>
+          <span class="date-chip" id="topbar-date"></span>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Mini Pomodoro Pill (visible when timer is active) -->
+          <div class="mini-timer hidden" id="mini-timer" role="status" aria-live="polite">
+            <span class="mini-timer-dot"></span>
+            <span class="mini-timer-label" id="mini-timer-mode">Estudio</span>
+            <span class="mini-timer-time tabular-nums" id="mini-timer-display">25:00</span>
+            <button class="mini-timer-btn" id="mini-timer-toggle" type="button" title="Pausar / Reanudar">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+          </div>
+
+          <button class="btn btn-primary btn-sm hidden" id="btn-install-pwa" type="button" title="Instalar Nexus Personal OS como aplicación">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span class="install-label">Instalar App</span>
+          </button>
+
+          <button class="btn btn-ghost btn-sm" id="btn-export-json" type="button" title="Exportar respaldo completo en JSON">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="btn-label">Exportar JSON</span>
+          </button>
+
+          <button class="btn btn-ghost btn-sm" id="btn-import-json" type="button" title="Importar respaldo desde archivo JSON">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span class="btn-label">Importar JSON</span>
+          </button>
+          <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <section class="module-view active" id="view-m1" data-module="m1"></section>
+        <section class="module-view" id="view-m2" data-module="m2"></section>
+        <section class="module-view" id="view-m3" data-module="m3"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <button class="mobile-nav-item active" data-module="m1" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Tablero</span>
+      </button>
+      <button class="mobile-nav-item" data-module="m2" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Inglés</span>
+      </button>
+      <button class="mobile-nav-item" data-module="m3" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+        </svg>
+        <span>Dibujo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="confirm-modal-title">Confirmar acción</h2>
+      <p class="modal-body" id="confirm-modal-message"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirm-modal-cancel" type="button">Cancelar</button>
+        <button class="btn btn-primary" id="confirm-modal-ok" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts in dependency order (file:// compatible, zero external deps) -->
+  <script defer src="js/cosmic-bg.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/module1.js"></script>
+  <script defer src="js/module2.js"></script>
+  <script defer src="js/module3.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
