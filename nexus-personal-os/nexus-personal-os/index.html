@@ -15,8 +15,11 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Cyber-Cosmic Interactive Background (Starfield + Black Hole + Orbital HUD) -->
+  <!-- Cyber-Cosmic Interactive Background (Starfield + Ambient Glow Orbs + Black Hole) -->
   <div class="cosmic-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-amber"></div>
+    <div class="ambient-orb ambient-orb-indigo"></div>
+    <div class="ambient-orb ambient-orb-violet"></div>
     <canvas id="cosmic-starfield"></canvas>
     <div class="cosmic-blackhole-layer" id="cosmic-blackhole-layer">
       <div class="bh-hud-ring bh-hud-outer"></div>
@@ -166,15 +169,18 @@
       </header>
 
       <main class="main-content" id="main-content">
-        <!-- Cosmic Hero Widget (Black Hole Gravitational Illustration + Telemetry) -->
+        <!-- Cosmic Hero Widget (Seamlessly Fused Black Hole + Telemetry) -->
         <section class="cosmic-hero" id="cosmic-hero" aria-label="Núcleo Cósmico">
+          <div class="cosmic-hero-media" aria-hidden="true">
+            <img src="./assets/blackhole-hero.jpg" alt="" class="cosmic-hero-img">
+          </div>
           <div class="cosmic-hero-content">
             <div class="cosmic-hero-pills">
               <span class="status-pill-live">
                 <span class="pulse-dot" aria-hidden="true"></span>
                 LOCAL · OFFLINE
               </span>
-              <span class="telemetry-chip">SINGULARIDAD ACTIVA · v3.0</span>
+              <span class="telemetry-chip">visionOS · SINGULARIDAD</span>
             </div>
             <h2 class="cosmic-hero-title">Nexus Personal OS</h2>
             <p class="cosmic-hero-desc">
@@ -187,58 +193,6 @@
             </div>
           </div>
 
-          <div class="cosmic-hero-visual" aria-hidden="true">
-            <svg class="hero-bh-svg" viewBox="0 0 320 200" fill="none">
-              <defs>
-                <radialGradient id="heroAura" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#FFB03A" stop-opacity="0.35"/>
-                  <stop offset="45%" stop-color="#5E2BFF" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#030308" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="heroDisk" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stop-color="#5E2BFF" stop-opacity="0.1"/>
-                  <stop offset="22%" stop-color="#FF8C00" stop-opacity="0.9"/>
-                  <stop offset="50%" stop-color="#FFE7BA" stop-opacity="1"/>
-                  <stop offset="78%" stop-color="#FFB03A" stop-opacity="0.9"/>
-                  <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.15"/>
-                </linearGradient>
-                <linearGradient id="heroLensing" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFB03A"/>
-                  <stop offset="50%" stop-color="#FF8C00"/>
-                  <stop offset="100%" stop-color="#8A2BE2"/>
-                </linearGradient>
-              </defs>
-              <!-- Orbital HUD geometry -->
-              <circle cx="160" cy="100" r="88" stroke="#00E5FF" stroke-opacity="0.16" stroke-width="0.9" stroke-dasharray="3 4"/>
-              <circle cx="160" cy="100" r="68" stroke="#8A2BE2" stroke-opacity="0.28" stroke-width="1"/>
-              <line x1="36" y1="100" x2="284" y2="100" stroke="#FFB03A" stroke-opacity="0.16" stroke-width="0.8"/>
-              <line x1="160" y1="10" x2="160" y2="190" stroke="#00E5FF" stroke-opacity="0.16" stroke-width="0.8"/>
-
-              <!-- Gravitational Aura -->
-              <circle cx="160" cy="100" r="86" fill="url(#heroAura)"/>
-
-              <!-- Warped Upper Gravitational Lensing Arc -->
-              <path d="M 104 98 C 106 50, 214 50, 216 98" stroke="url(#heroLensing)" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
-              <path d="M 113 98 C 115 62, 205 62, 207 98" stroke="#FFE4B5" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
-
-              <!-- Warped Lower Lensing Arc -->
-              <path d="M 118 104 C 122 140, 198 140, 202 104" stroke="url(#heroLensing)" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
-
-              <!-- Event Horizon Shadow -->
-              <circle cx="160" cy="100" r="35" fill="#020206" stroke="#FFB03A" stroke-width="1.6"/>
-              <circle cx="160" cy="100" r="37.5" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="0.8"/>
-
-              <!-- Tilted Accretion Disk -->
-              <g transform="rotate(-14 160 100)">
-                <ellipse cx="160" cy="104" rx="116" ry="18" stroke="url(#heroDisk)" stroke-width="5.5" opacity="0.92"/>
-                <ellipse cx="160" cy="104" rx="92" ry="12" stroke="#FFE7BA" stroke-width="1.8" opacity="0.75"/>
-              </g>
-
-              <!-- Orbiting Star Nodes -->
-              <circle cx="222" cy="40" r="2.5" fill="#00E5FF"/>
-              <circle cx="98" cy="158" r="2.2" fill="#FFB03A"/>
-            </svg>
-          </div>
           <button class="hero-collapse-btn" id="btn-toggle-hero" type="button" title="Minimizar / Expandir panel cósmico" aria-label="Minimizar panel cósmico">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
           </button>

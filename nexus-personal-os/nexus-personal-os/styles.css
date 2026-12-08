@@ -2273,31 +2273,69 @@ html, body {
 }
 
 /* ==========================================================================
-   Cyber-Cosmic iOS-Glass Theme (#030308/#070714 · Gold/Violet/Stellar Cyan)
+   Apple iOS / visionOS Dark Mode + Cosmic Black Hole Aesthetic (v5)
    ========================================================================== */
 
 :root {
-  --bg-canvas: #030308;
-  --cosmic-deep: #070714;
-  --cosmic-amber: #FF8C00;
-  --cosmic-gold: #FFB03A;
-  --cosmic-violet-elec: #5E2BFF;
-  --cosmic-violet: #8A2BE2;
-  --stellar-cyan: #00E5FF;
-  --accent-primary: #00E5FF;
-  --accent-primary-hover: #67f0ff;
-  --accent-primary-dim: rgba(0, 229, 255, 0.14);
-  --accent-secondary: #5E2BFF;
-  --accent-secondary-dim: rgba(94, 43, 255, 0.18);
-  --border-focus: #00E5FF;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --bg-canvas: #05050A;
+  --cosmic-deep: #0B0B14;
+  --text-primary: #F5F5F7;
+  --text-secondary: #8E8E93;
+  --text-muted: #8E8E93;
+  --ios-orange: #FF9F0A;
+  --ios-orange-hover: #FFB340;
+  --accent-primary: #FF9F0A;
+  --accent-primary-hover: #FFB340;
+  --accent-primary-dim: rgba(255, 159, 10, 0.16);
+  --accent-secondary: #4F46E5;
+  --accent-secondary-dim: rgba(79, 70, 229, 0.18);
+  --stellar-cyan: #38BDF8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-focus: rgba(255, 159, 10, 0.55);
+  --radius-md: 14px;
+  --radius-lg: 22px;
 }
 
 html, body {
-  background: radial-gradient(circle at 75% 28%, #100824 0%, #070714 48%, #030308 100%);
+  background: radial-gradient(circle at 60% 10%, #0B0B14 0%, #05050A 72%);
   background-attachment: fixed;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+}
+
+/* Full-Screen Ambient Cosmic Lighting Orbs behind Glass Cards */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.ambient-orb-amber {
+  width: 580px;
+  height: 580px;
+  top: -120px;
+  right: 4%;
+  background: #FF8C00;
+}
+
+.ambient-orb-indigo {
+  width: 640px;
+  height: 640px;
+  top: 28%;
+  left: -140px;
+  background: #4F46E5;
+}
+
+.ambient-orb-violet {
+  width: 520px;
+  height: 520px;
+  bottom: -140px;
+  right: 16%;
+  background: radial-gradient(circle, #4F46E5 0%, #FF8C00 100%);
+  opacity: 0.22;
 }
 
 /* Pulsing Live Indicator */
@@ -2306,82 +2344,92 @@ html, body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--stellar-cyan);
-  box-shadow: 0 0 8px var(--stellar-cyan), 0 0 14px rgba(0, 229, 255, 0.55);
-  animation: livePulse 2.2s ease-in-out infinite;
+  background: #30D158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.65);
+  animation: livePulse 2.4s ease-in-out infinite;
   flex-shrink: 0;
 }
 
 @keyframes livePulse {
-  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 8px var(--stellar-cyan), 0 0 14px rgba(0, 229, 255, 0.6); }
-  50% { transform: scale(1.3); opacity: 0.7; box-shadow: 0 0 14px var(--stellar-cyan), 0 0 22px rgba(0, 229, 255, 0.85); }
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.65; }
 }
 
-/* Sidebar & Topbar Glass */
+/* Sidebar & Topbar — Apple Floating Frosted Surfaces */
 .sidebar {
   width: 264px;
-  background: rgba(7, 7, 20, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-right: 1px solid rgba(255, 176, 58, 0.14);
-  box-shadow: 4px 0 32px rgba(0, 0, 0, 0.55), inset -1px 0 0 rgba(255, 255, 255, 0.04);
+  background: rgba(18, 18, 26, 0.62);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 
 .app-shell {
   grid-template-columns: 264px 1fr;
 }
 
+.sidebar-header,
+.sidebar-footer {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .topbar {
   height: 64px;
-  background: rgba(7, 7, 20, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(94, 43, 255, 0.22);
-  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  background: rgba(16, 16, 24, 0.56);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
 }
 
 .brand-mark {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(255, 140, 0, 0.24), rgba(94, 43, 255, 0.28));
-  border: 1px solid rgba(255, 176, 58, 0.45);
-  box-shadow: 0 0 20px rgba(255, 140, 0, 0.22), 0 0 26px rgba(94, 43, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 
 .brand-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--stellar-cyan);
-  text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
 }
 
-/* Stylized Neon Sidebar Navigation */
+/* Sidebar Navigation */
 .nav-item {
   padding: 10px 12px;
   border-radius: 14px;
+  border: none;
   gap: 11px;
-  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--text-secondary);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
 }
 
 .nav-icon {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
   color: var(--text-secondary);
-  transition: all 220ms ease;
+  transition: background 180ms ease, color 180ms ease;
 }
 
 .nav-item:hover .nav-icon {
-  color: var(--stellar-cyan);
-  border-color: rgba(0, 229, 255, 0.35);
-  box-shadow: 0 0 14px rgba(0, 229, 255, 0.2);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .nav-text-wrap {
@@ -2392,28 +2440,39 @@ html, body {
 }
 
 .nav-sub {
-  font-size: 10.5px;
-  color: var(--text-muted);
+  font-size: 11px;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(255, 140, 0, 0.14), rgba(94, 43, 255, 0.2));
-  border-color: rgba(255, 176, 58, 0.36);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: var(--text-primary);
 }
 
 .nav-item.active .nav-icon {
-  background: linear-gradient(135deg, rgba(255, 140, 0, 0.22), rgba(94, 43, 255, 0.28));
-  border-color: rgba(255, 176, 58, 0.5);
-  color: var(--cosmic-gold);
-  box-shadow: 0 0 16px rgba(255, 140, 0, 0.3);
+  background: var(--ios-orange);
+  color: #000000;
+  box-shadow: none;
 }
 
 .nav-item.active .nav-sub {
-  color: rgba(255, 210, 145, 0.85);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.nav-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.nav-item.active .nav-badge {
+  background: rgba(255, 159, 10, 0.2);
+  color: var(--ios-orange);
 }
 
 .app-shell.sidebar-collapsed .nav-text-wrap {
@@ -2421,32 +2480,37 @@ html, body {
 }
 
 .storage-text {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  color: var(--text-secondary);
 }
 
-/* Topbar Orbital Pomodoro Dynamic Island */
+.date-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  color: var(--text-secondary);
+  padding: 4px 12px;
+}
+
+/* Topbar Dynamic Island Pomodoro Pill */
 .mini-timer {
-  padding: 4px 10px 4px 6px;
+  padding: 4px 10px 4px 7px;
   border-radius: 999px;
-  background: rgba(10, 10, 25, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 176, 58, 0.32);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 140, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(24, 24, 32, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  transition: all 200ms ease;
+  transition: background 180ms ease;
 }
 
 .mini-timer:hover {
-  border-color: rgba(0, 229, 255, 0.5);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 229, 255, 0.2);
+  background: rgba(38, 38, 50, 0.8);
 }
 
 .mini-timer.is-running {
-  border-color: rgba(255, 140, 0, 0.65);
-  box-shadow: 0 0 22px rgba(255, 140, 0, 0.26), 0 0 26px rgba(94, 43, 255, 0.22);
+  background: rgba(30, 26, 20, 0.78);
+  border-color: rgba(255, 159, 10, 0.24);
 }
 
 .mini-orbit-svg {
@@ -2458,87 +2522,112 @@ html, body {
 
 .mini-orbit-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.12);
+  stroke: rgba(255, 255, 255, 0.14);
   stroke-width: 2.2;
 }
 
 .mini-orbit-ring {
   fill: none;
-  stroke: var(--cosmic-gold);
+  stroke: var(--ios-orange);
   stroke-width: 2.4;
   stroke-linecap: round;
   transition: stroke-dashoffset 300ms linear;
 }
 
 .mini-timer.break-mode .mini-orbit-ring {
-  stroke: var(--stellar-cyan);
+  stroke: #30D158;
 }
 
 .mini-orbit-core {
-  fill: var(--stellar-cyan);
+  fill: var(--text-secondary);
 }
 
 .mini-timer.is-running .mini-orbit-core {
-  fill: var(--cosmic-amber);
+  fill: var(--ios-orange);
+}
+
+.mini-timer-label {
+  color: var(--text-secondary);
 }
 
 .mini-timer-time {
-  color: #fff5e6;
-  text-shadow: 0 0 10px rgba(255, 176, 58, 0.45);
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mini-timer-btn {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mini-timer-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 /* ==========================================================================
-   Cosmic Hero Section (Black Hole Illustration + iOS Widget Polish)
+   Cosmic Hero Banner (Seamlessly Fused Black Hole Artwork + visionOS Glass)
    ========================================================================== */
 
 .cosmic-hero {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
+  display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 20px 26px;
-  margin-bottom: 18px;
+  min-height: 184px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
   border-radius: 22px;
-  background: linear-gradient(135deg, rgba(14, 12, 34, 0.66), rgba(7, 7, 20, 0.72));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 176, 58, 0.18);
-  box-shadow:
-    0 14px 40px rgba(0, 0, 0, 0.55),
-    0 0 32px rgba(255, 140, 0, 0.08),
-    0 0 42px rgba(94, 43, 255, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  background: rgba(24, 24, 32, 0.55);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
   overflow: hidden;
   transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cosmic-hero::before {
-  content: "";
+.cosmic-hero-media {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 140, 0, 0.34), rgba(94, 43, 255, 0.32), rgba(0, 229, 255, 0.25));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 68%;
   pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, rgba(0, 0, 0, 0.92) 72%, rgba(0, 0, 0, 0.4) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, rgba(0, 0, 0, 0.92) 72%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.cosmic-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  opacity: 0.78;
+  filter: saturate(1.15) contrast(1.06);
+}
+
+.cosmic-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
 }
 
 .cosmic-hero.is-collapsed {
-  padding: 11px 20px;
-  grid-template-columns: 1fr;
+  min-height: 0;
+  padding: 14px 24px;
 }
 
 .cosmic-hero.is-collapsed .cosmic-hero-desc,
-.cosmic-hero.is-collapsed .cosmic-hero-visual,
 .cosmic-hero.is-collapsed .cosmic-hero-actions {
   display: none;
 }
 
+.cosmic-hero.is-collapsed .cosmic-hero-media {
+  opacity: 0.35;
+}
+
 .cosmic-hero.is-collapsed .cosmic-hero-title {
-  font-size: 16px;
+  font-size: 17px;
   margin: 4px 0 0;
 }
 
@@ -2551,52 +2640,46 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .status-pill-live {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  background: rgba(0, 229, 255, 0.12);
-  border: 1px solid rgba(0, 229, 255, 0.32);
-  color: var(--stellar-cyan);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: var(--text-primary);
 }
 
 .telemetry-chip {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  color: var(--cosmic-gold);
-  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ios-orange);
+  padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(255, 140, 0, 0.1);
-  border: 1px solid rgba(255, 176, 58, 0.25);
+  background: rgba(255, 159, 10, 0.14);
+  border: none;
 }
 
 .cosmic-hero-title {
   margin: 0 0 6px;
-  font-size: 26px;
-  font-weight: 750;
+  font-size: 28px;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  background: linear-gradient(95deg, #ffffff 0%, #ffe4b5 48%, #00e5ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 16px rgba(255, 140, 0, 0.22));
+  color: #FFFFFF;
 }
 
 .cosmic-hero-desc {
-  margin: 0 0 14px;
-  color: #b4c0d4;
-  font-size: 13.5px;
-  max-width: 520px;
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -2607,74 +2690,50 @@ html, body {
 }
 
 .hero-dock-pill {
-  padding: 7px 13px;
+  padding: 8px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background 180ms ease, color 180ms ease;
 }
 
 .hero-dock-pill:hover {
-  border-color: rgba(0, 229, 255, 0.45);
-  color: #ffffff;
-  background: rgba(0, 229, 255, 0.12);
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
 }
 
 .hero-dock-pill.active {
-  background: linear-gradient(135deg, rgba(255, 140, 0, 0.22), rgba(94, 43, 255, 0.26));
-  border-color: rgba(255, 176, 58, 0.5);
-  color: #fff2dc;
-  box-shadow: 0 0 18px rgba(255, 140, 0, 0.22);
-}
-
-.cosmic-hero-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.hero-bh-svg {
-  width: 100%;
-  max-width: 310px;
-  height: auto;
-  filter: drop-shadow(0 0 26px rgba(255, 140, 0, 0.22)) drop-shadow(0 0 38px rgba(94, 43, 255, 0.22));
-  animation: heroFloat 7s ease-in-out infinite;
-}
-
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+  background: var(--ios-orange);
+  color: #000000;
 }
 
 .hero-collapse-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(10, 10, 25, 0.65);
-  color: var(--text-secondary);
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: background 180ms ease;
 }
 
 .hero-collapse-btn:hover {
-  border-color: var(--stellar-cyan);
-  color: var(--stellar-cyan);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* ==========================================================================
-   iOS-Grade Glassmorphism Cards, Typography & Gravitational Glows
+   Elevated Apple Glassmorphism Cards & Clean Typography (Zero Wireframes)
    ========================================================================== */
 
 .page-title,
@@ -2684,9 +2743,25 @@ html, body {
 .pomo-time,
 .protein-big,
 .m3-gesture-display {
-  text-shadow:
-    0 0 14px rgba(255, 176, 58, 0.22),
-    0 0 26px rgba(94, 43, 255, 0.25);
+  text-shadow: none;
+}
+
+.kpi-value,
+.pomo-time,
+.protein-big,
+.grade-stat-val,
+.m3-gesture-display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.card-subtitle,
+.kpi-label,
+.kpi-meta,
+.field-label,
+.pomo-state-label,
+.grade-stat-label {
+  color: #8E8E93;
 }
 
 .card,
@@ -2695,16 +2770,38 @@ html, body {
 .m2-toolbar,
 .modal-card {
   position: relative;
-  border-radius: 20px;
-  background: rgba(10, 10, 25, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 176, 58, 0.14);
-  box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(255, 140, 0, 0.06),
-    0 0 36px rgba(94, 43, 255, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 22px 24px;
+  background: rgba(24, 24, 32, 0.55);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+}
+
+.m2-toolbar {
+  padding: 14px 20px;
+}
+
+.m2-panel {
+  padding: 0;
+}
+
+.m2-panel-head {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.m2-panel-body {
+  padding: 16px 20px;
+}
+
+.m2-chat-form,
+.m2-dict-box,
+.m2-anki-footer,
+.m2-extractor-box {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: rgba(16, 16, 24, 0.45);
 }
 
 .card::before,
@@ -2712,34 +2809,23 @@ html, body {
 .m2-panel::before,
 .m2-toolbar::before,
 .modal-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 140, 0, 0.22), rgba(138, 43, 226, 0.22), rgba(0, 229, 255, 0.14));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 
 .kpi-card {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background 220ms ease;
+  padding: 18px 20px;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
 }
 
 .kpi-card:hover {
   transform: translateY(-2px);
-  background: rgba(14, 14, 34, 0.68);
-  box-shadow:
-    0 16px 38px rgba(0, 0, 0, 0.62),
-    0 0 28px rgba(255, 140, 0, 0.14),
-    0 0 40px rgba(94, 43, 255, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(34, 34, 46, 0.64);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
+/* Inner Surfaces & Borderless Inputs */
 .subject-card,
 .task-item,
 .exercise-item,
@@ -2749,100 +2835,175 @@ html, body {
 .m2-anki-card,
 .m3-challenge-box,
 .m3-picked-row,
-.grade-stat-box {
-  background: rgba(7, 7, 20, 0.56);
-  border-radius: 14px;
-  border-color: rgba(138, 43, 226, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+.grade-stat-box,
+.pomo-stats-row,
+.water-bar,
+.m3-toolbar,
+.partial-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.task-item:hover,
+.preset-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.m2-msg-bot {
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  border-radius: 16px;
+}
+
+.m2-msg-user {
+  background: rgba(255, 159, 10, 0.16);
+  border: none;
+  border-radius: 16px;
 }
 
 .input, .select, .textarea {
   border-radius: 12px;
-  background: rgba(5, 5, 14, 0.72);
-  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
 }
 
+.input:focus, .select:focus, .textarea:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 159, 10, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.18);
+}
+
+.empty-state {
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  color: #8E8E93;
+}
+
+/* Segmented Tabs (Apple iOS UISegmentedControl style) */
 .subtabs,
 .m2-mobile-tabs {
-  border-radius: 16px;
-  background: rgba(10, 10, 25, 0.58);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-color: rgba(255, 140, 0, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
 }
 
 .subtab-btn {
-  border-radius: 12px;
+  border-radius: 999px;
+  border: none;
+  color: #8E8E93;
+  background: transparent;
+  font-weight: 600;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.subtab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
 }
 
 .subtab-btn.active {
-  background: linear-gradient(135deg, rgba(255, 140, 0, 0.18), rgba(94, 43, 255, 0.22));
-  color: #ffe0ad;
-  box-shadow: inset 0 0 0 1px rgba(255, 176, 58, 0.36), 0 0 16px rgba(255, 140, 0, 0.14);
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 /* ==========================================================================
-   Gravitational Shockwave Hover & Cosmic Primary Buttons
+   iPhone-Style Button Hierarchy (Solid #FF9F0A Primary · Soft Secondary)
    ========================================================================== */
 
 .btn,
 .pomo-mode-btn,
-.chip-btn {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
+.chip-btn,
+.icon-btn {
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 160ms ease, color 160ms ease, transform 80ms ease;
 }
 
 .btn::after,
 .pomo-mode-btn::after,
 .chip-btn::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 140%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 176, 58, 0.34) 0%,
-    rgba(94, 43, 255, 0.24) 44%,
-    rgba(0, 229, 255, 0) 72%
-  );
-  transform: translate(-50%, -50%) scale(0.15);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
+  display: none;
+  content: none;
 }
 
-.btn:hover::after,
-.pomo-mode-btn:hover::after,
-.chip-btn:hover::after {
-  transform: translate(-50%, -50%) scale(1.15);
-  opacity: 1;
-}
-
+/* Primary Action Buttons: Solid iOS Orange #FF9F0A with Dark Bold Text */
 .btn-primary {
-  background: linear-gradient(135deg, #FFB03A 0%, #FF8C00 45%, #5E2BFF 100%);
-  color: #fffaf2;
-  border: 1px solid rgba(255, 208, 138, 0.42);
-  box-shadow: 0 4px 20px rgba(255, 140, 0, 0.26), 0 0 22px rgba(94, 43, 255, 0.24);
+  background: #FF9F0A;
+  color: #000000;
+  font-weight: 600;
+  border: none;
+  box-shadow: none;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #ffc466 0%, #ff9b1f 45%, #7447ff 100%);
-  box-shadow: 0 6px 26px rgba(255, 140, 0, 0.38), 0 0 30px rgba(94, 43, 255, 0.36);
+  background: #FFB340;
+  color: #000000;
+  box-shadow: none;
+}
+
+/* Secondary / Ghost / Inactive Pill Buttons: Soft Translucent White */
+.btn-secondary,
+.btn-ghost,
+.pomo-mode-btn,
+.chip-btn,
+.icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border: none;
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover,
+.pomo-mode-btn:hover,
+.chip-btn:hover,
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.pomo-mode-btn.active,
+.chip-btn.active,
+.m3-btn-toggle.active {
+  background: #FF9F0A;
+  color: #000000;
+  border: none;
+}
+
+.btn-danger-ghost {
+  background: rgba(255, 69, 58, 0.12);
+  color: #FF6961;
+  border: none;
+}
+
+.btn-danger-ghost:hover {
+  background: rgba(255, 69, 58, 0.22);
+  color: #FF6961;
+}
+
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
 }
 
 /* ==========================================================================
-   Orbital Space HUD Pomodoro Meter
+   Clean Orbital Pomodoro Meter (Apple Watch / iOS Activity Ring Feel)
    ========================================================================== */
 
 .pomo-ring-wrap {
-  width: 236px;
-  height: 236px;
-  margin: 6px auto 18px;
+  width: 232px;
+  height: 232px;
+  margin: 8px auto 20px;
 }
 
 .pomo-svg {
@@ -2855,16 +3016,16 @@ html, body {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 176, 58, 0.28);
-  box-shadow: 0 0 28px rgba(255, 140, 0, 0.12), inset 0 0 20px rgba(94, 43, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
   pointer-events: none;
 }
 
 .pomo-hud-dashed {
   position: absolute;
-  inset: 7px;
+  inset: 8px;
   border-radius: 50%;
-  border: 1px dashed rgba(0, 229, 255, 0.35);
+  border: 1px dashed rgba(255, 159, 10, 0.25);
   pointer-events: none;
   animation: cosmicSpinSlow 42s linear infinite;
   animation-play-state: paused;
@@ -2876,28 +3037,39 @@ html, body {
 
 .pomo-hud-inner {
   fill: none;
-  stroke: rgba(255, 176, 58, 0.18);
+  stroke: rgba(255, 255, 255, 0.07);
   stroke-width: 1;
   stroke-dasharray: 3 5;
 }
 
+.pomo-track {
+  stroke: rgba(255, 255, 255, 0.09);
+}
+
 .pomo-progress {
   stroke: url(#pomo-cosmic-grad);
-  filter: drop-shadow(0 0 8px rgba(255, 140, 0, 0.5));
+  filter: drop-shadow(0 0 8px rgba(255, 159, 10, 0.35));
 }
 
 .pomo-progress.break-mode {
   stroke: url(#pomo-break-grad);
-  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.5));
+  filter: drop-shadow(0 0 8px rgba(48, 209, 88, 0.35));
+}
+
+/* Subtle background blackhole attenuation so cards shine */
+.cosmic-blackhole-layer {
+  opacity: 0.42;
 }
 
 @media (max-width: 960px) {
   .cosmic-hero {
-    grid-template-columns: 1fr;
-    padding: 18px;
+    padding: 20px;
   }
-  .hero-bh-svg {
-    max-width: 240px;
+  .cosmic-hero-media {
+    width: 100%;
+    opacity: 0.48;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
   }
 }
 
@@ -2907,19 +3079,23 @@ html, body {
     top: 22%;
     width: 320px;
     height: 320px;
-    opacity: 0.65;
+    opacity: 0.32;
   }
 
   .cosmic-hero-title {
-    font-size: 21px;
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 18px;
   }
 
   .mobile-nav {
-    background: rgba(7, 7, 20, 0.78);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid rgba(255, 140, 0, 0.18);
-    box-shadow: 0 -6px 26px rgba(0, 0, 0, 0.45);
+    background: rgba(18, 18, 26, 0.78);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
   }
 }
 
@@ -2931,11 +3107,11 @@ html, body {
   .bh-accretion-front,
   .bh-photon-ring,
   .pomo-hud-dashed,
-  .hero-bh-svg,
   .pulse-dot {
     animation: none !important;
   }
 }
+
 
 
 

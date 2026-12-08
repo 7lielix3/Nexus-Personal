@@ -4,13 +4,14 @@
  * - Falls back to local cache when offline so the app always works.
  * - Bypasses external API calls (e.g., Google Gemini).
  */
-const CACHE_NAME = 'nexus-personal-os-cache-v4';
+const CACHE_NAME = 'nexus-personal-os-cache-v5';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
+  './assets/blackhole-hero.jpg',
   './js/cosmic-bg.js',
   './js/storage.js',
   './js/audio.js',
